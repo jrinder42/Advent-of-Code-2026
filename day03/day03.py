@@ -58,6 +58,25 @@ print(f'Advent of Code Day 3 Answer Part 1: {len(attempts)}')
 
 # Part 2
 
-# lazy
+# smort
 
-print(f'Advent of Code Day 3 Answer Part 2: ')
+attempts = set()
+# do pairwise comparison of all trees
+for i in range(len(trees)):
+    r1, c1 = trees[i]
+    for j in range(i + 1, len(trees)):
+        r2, c2 = trees[j]
+        dr, dc = r2 - r1, c2 - c1
+
+        # check squares on both sides of the edge
+        """
+        Rotate square 90 degrees, squares should be in the same place
+
+        Rotate (dr, dc) --> (-dc, dr) and (dc, -dr) depending on which way the turn is
+        --> point 1 and point 2 below
+        """
+        for point1, point2 in (((r1 - dc, c1 + dr), (r2 - dc, c2 + dr)), ((r1 + dc, c1 - dr), (r2 + dc, c2 - dr))):
+            if point1 in trees and point2 in trees:
+                attempts.add(frozenset({(r1, c1), (r2, c2), point1, point2}))
+
+print(f'Advent of Code Day 3 Answer Part 2: {len(attempts)}')
