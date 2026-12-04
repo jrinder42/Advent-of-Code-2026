@@ -4,6 +4,8 @@ Advent of Code 2026 - Day 4
 
 """
 
+from itertools import product
+
 barcodes = []
 with open("day04/day04.txt", "r") as file:
     for line in file:
@@ -11,8 +13,6 @@ with open("day04/day04.txt", "r") as file:
         barcodes.append([char for char in line])
 
 # Part 1
-
-from itertools import product
 
 def to_include(barcode: list[str]) -> list[str]:
     include = []
