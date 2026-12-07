@@ -64,4 +64,6 @@ print(f'Advent of Code Day 7 Answer Part 1: {ans}')
 
 # Part 2
 
+# probs linear algebra, but won't attempt
+
 print(f'Advent of Code Day 7 Answer Part 2: ')
