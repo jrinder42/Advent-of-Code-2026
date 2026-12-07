@@ -30,7 +30,7 @@ def parse_line(line: str, val_map: dict):
         search_val = sline[-1]
         nums = [int(num) for num in re.findall(r'-?\d+\.?\d*', line)]  # should have 2 values
 
-        found_val = val_map[search_val]  # will error out
+        found_val = val_map[search_val]  # will error out if not found
         found_val = [int(found_val[0]), int(found_val[1])]
         return {val: (found_val[0] + nums[0], found_val[1] + nums[1])}
     else:  # "between" in line
@@ -39,8 +39,8 @@ def parse_line(line: str, val_map: dict):
         search_val1 = sline[-3]
         search_val2 = sline[-1]
 
-        found_val1 = val_map[search_val1]  # will error out
-        found_val2 = val_map[search_val2]  # will error out
+        found_val1 = val_map[search_val1]  # will error out if not found
+        found_val2 = val_map[search_val2]  # will error out if not found
         midr = (found_val1[0] + found_val2[0]) // 2
         midc = (found_val1[1] + found_val2[1]) // 2
 
