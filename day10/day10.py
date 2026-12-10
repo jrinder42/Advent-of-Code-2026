@@ -94,4 +94,6 @@ print(f'Advent of Code Day 10 Answer Part 1: {math.prod(grid_dists)}')
 
 # Part 2
 
+# Seems pretty reasonable, but too lazy to do it
+
 print(f'Advent of Code Day 10 Answer Part 2: ')
